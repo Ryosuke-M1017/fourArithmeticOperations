@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>スプレッドシート四則演算 完全攻略ガイド</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans JP', sans-serif; background-color: #f0f4f8; }
+        .grid-cell { border: 1px solid #e2e8f0; width: 80px; height: 40px; display: flex; align-items: center; justify-content: center; background: white; font-family: monospace; transition: all 0.3s ease; }
+        .grid-header { background: #f8fafc; font-weight: bold; color: #64748b; }
+        .formula-bar { background: white; border: 1px solid #cbd5e1; border-radius: 4px; padding: 4px 12px; font-family: monospace; }
+        .highlight-add { background-color: #dcfce7; border: 2px solid #22c55e; }
+        .highlight-sub { background-color: #fee2e2; border: 2px solid #ef4444; }
+        .highlight-mul { background-color: #fef9c3; border: 2px solid #eab308; }
+        .highlight-div { background-color: #e0f2fe; border: 2px solid #0ea5e9; }
+        
+        /* Interactive animation */
+        .value-change { animation: pulse-green 1s ease-in-out; }
+        @keyframes pulse-green {
+            0% { background-color: #dcfce7; transform: scale(1); }
+            50% { background-color: #86efac; transform: scale(1.05); }
+            100% { background-color: white; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">
+                <span class="text-green-600">スプレッドシート</span> 四則演算の極意
+            </h1>
+            <p class="text-slate-600">初心者が最初に覚えるべき「魔法の呪文」と「4つの記号」を完全図解</p>
+        </header>
+
+        <!-- Section 1: The Magic Equal -->
+        <section class="bg-white rounded-2xl shadow-xl p-6 mb-8">
+            <h2 class="text-xl font-bold text-slate-800 border-l-4 border-green-500 pl-3 mb-6">1. 全ての計算は「＝」から始まる</h2>
+            <div class="flex flex-col md:flex-row items-center justify-around gap-6 bg-slate-50 p-6 rounded-xl">
+                <div class="text-center">
+                    <div class="text-6xl font-bold text-blue-600 mb-2">=</div>
+                    <p class="font-bold">イコール</p>
+                </div>
+                <div class="text-4xl text-slate-300 hidden md:block">→</div>
+                <div class="flex-1">
+                    <p class="text-lg leading-relaxed text-slate-700">
+                        スプレッドシートにとって「＝」は<br>
+                        <span class="font-bold text-red-500 underline">「今から計算しますよ！」という合図</span>です。<br>
+                        これがないと、ただの文字として扱われてしまいます。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Four Symbols -->
+        <section class="bg-white rounded-2xl shadow-xl p-6 mb-8">
+            <h2 class="text-xl font-bold text-slate-800 border-l-4 border-blue-500 pl-3 mb-6">2. 算数と違う？ 4つの計算記号</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- 足し算 -->
+                <div class="border rounded-xl p-4 flex items-center gap-4 highlight-add">
+                    <div class="text-3xl font-bold w-12 h-12 flex items-center justify-center bg-white rounded-full shadow-sm">+</div>
+                    <div>
+                        <h3 class="font-bold">足し算 (プラス)</h3>
+                        <p class="text-sm text-slate-600">算数と同じ！そのまま使えます。</p>
+                        <p class="font-mono text-xs mt-1 bg-white/50 p-1 rounded">例: =A1+B1</p>
+                    </div>
+                </div>
+                <!-- 引き算 -->
+                <div class="border rounded-xl p-4 flex items-center gap-4 highlight-sub">
+                    <div class="text-3xl font-bold w-12 h-12 flex items-center justify-center bg-white rounded-full shadow-sm">-</div>
+                    <div>
+                        <h3 class="font-bold">引き算 (マイナス)</h3>
+                        <p class="text-sm text-slate-600">これも算数と同じです。</p>
+                        <p class="font-mono text-xs mt-1 bg-white/50 p-1 rounded">例: =A1-B1</p>
+                    </div>
+                </div>
+                <!-- 掛け算 -->
+                <div class="border rounded-xl p-4 flex items-center gap-4 highlight-mul">
+                    <div class="text-3xl font-bold w-12 h-12 flex items-center justify-center bg-white rounded-full shadow-sm">*</div>
+                    <div>
+                        <h3 class="font-bold">掛け算 (アスタリスク)</h3>
+                        <p class="text-sm text-slate-600 font-bold text-red-600">注意！「×」ではなく「＊」を使います。</p>
+                        <p class="font-mono text-xs mt-1 bg-white/50 p-1 rounded">例: =A1*B1</p>
+                    </div>
+                </div>
+                <!-- 割り算 -->
+                <div class="border rounded-xl p-4 flex items-center gap-4 highlight-div">
+                    <div class="text-3xl font-bold w-12 h-12 flex items-center justify-center bg-white rounded-full shadow-sm">/</div>
+                    <div>
+                        <h3 class="font-bold">割り算 (スラッシュ)</h3>
+                        <p class="text-sm text-slate-600 font-bold text-red-600">注意！「÷」ではなく「／」を使います。</p>
+                        <p class="font-mono text-xs mt-1 bg-white/50 p-1 rounded">例: =A1/B1</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Cell Reference (Interactive) -->
+        <section class="bg-white rounded-2xl shadow-xl p-6 mb-8 overflow-hidden">
+            <h2 class="text-xl font-bold text-slate-800 border-l-4 border-yellow-500 pl-3 mb-6">3. なぜ数字を直接入れないの？</h2>
+            <p class="mb-6 text-slate-600">スプレッドシート最大のメリット「自動更新」を体験してみましょう。</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Direct Input (Bad) -->
+                <div class="bg-slate-50 p-5 rounded-2xl border-2 border-transparent">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-2xl">❌</span>
+                        <h3 class="font-bold text-slate-700">直接入力（電卓と同じ）</h3>
+                    </div>
+                    <div class="formula-bar mb-6 text-center text-red-600 font-bold">
+                        = 100 + 200
+                    </div>
+                    
+                    <div class="flex flex-col items-center opacity-60 pointer-events-none">
+                        <div class="flex gap-0 mb-1 italic text-xs text-slate-400">
+                            <div class="w-20 text-center">A</div><div class="w-20 text-center">B</div><div class="w-20 text-center">C</div>
+                        </div>
+                        <div class="flex gap-0 border rounded overflow-hidden shadow-sm">
+                            <div id="direct-a1" class="grid-cell border-r">100</div>
+                            <div class="grid-cell border-r">200</div>
+                            <div class="grid-cell bg-slate-200 font-bold">300</div>
+                        </div>
+                    </div>
+                    <p class="text-sm mt-6 text-slate-500 leading-relaxed">
+                        数字を直接書くと、元のデータが変わっても<span class="text-red-500 font-bold underline">計算結果は300のまま</span>。手動で書き直す手間が発生します。
+                    </p>
+                </div>
+
+                <!-- Cell Reference (Good) -->
+                <div id="ref-card" class="bg-green-50 p-5 rounded-2xl border-2 border-green-400 cursor-pointer hover:shadow-lg transition-all group relative">
+                    <div class="absolute top-2 right-4 text-[10px] font-bold text-green-600 animate-bounce">CLICK!</div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-2xl">⭕</span>
+                        <h3 class="font-bold text-green-800">セル参照（プロのやり方）</h3>
+                    </div>
+                    <div class="formula-bar mb-6 text-center text-blue-700 font-bold group-hover:scale-105 transition-transform">
+                        = <span class="text-blue-600">A1</span> + <span class="text-orange-600">B1</span>
+                    </div>
+                    
+                    <div class="flex flex-col items-center">
+                        <div class="flex gap-0 mb-1 italic text-xs text-slate-400">
+                            <div class="w-20 text-center">A</div><div class="w-20 text-center">B</div><div class="w-20 text-center">C</div>
+                        </div>
+                        <div class="flex gap-0 border border-green-300 rounded overflow-hidden shadow-md bg-white">
+                            <div id="ref-a1" class="grid-cell border-r border-blue-400 bg-blue-50 font-bold text-blue-600">100</div>
+                            <div class="grid-cell border-r border-orange-400 bg-orange-50 font-bold text-orange-600">200</div>
+                            <div id="ref-result" class="grid-cell bg-yellow-100 font-extrabold text-slate-800">300</div>
+                        </div>
+                    </div>
+                    <p class="text-sm mt-6 text-green-800 leading-relaxed">
+                        このカードをクリックして、A1を <span class="font-bold">500</span> に変えてみて！<br>
+                        <span class="bg-yellow-200 px-1">計算結果が自動で変わる</span>のがわかります。
+                    </p>
+                    
+                    <button class="mt-4 w-full py-2 bg-green-600 text-white rounded-lg font-bold hover:bg-green-700 active:scale-95 transition-all shadow-md">
+                        A1の数字を書き換える
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Practice Table -->
+        <section class="bg-slate-800 rounded-2xl shadow-xl p-6 text-white">
+            <h2 class="text-xl font-bold mb-6 text-yellow-400">📝 これだけは覚えよう！まとめ表</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm md:text-base">
+                    <thead>
+                        <tr class="border-b border-slate-600">
+                            <th class="py-3 px-2">やりたいこと</th>
+                            <th class="py-3 px-2">使う記号</th>
+                            <th class="py-3 px-2">書き方（例）</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-slate-700 hover:bg-slate-700/50">
+                            <td class="py-3 px-2 italic">合計を出す</td>
+                            <td class="py-3 px-2 text-2xl text-green-400 font-bold">+</td>
+                            <td class="py-3 px-2 font-mono">=A2+B2</td>
+                        </tr>
+                        <tr class="border-b border-slate-700 hover:bg-slate-700/50">
+                            <td class="py-3 px-2 italic">差を出す</td>
+                            <td class="py-3 px-2 text-2xl text-red-400 font-bold">-</td>
+                            <td class="py-3 px-2 font-mono">=A2-B2</td>
+                        </tr>
+                        <tr class="border-b border-slate-700 hover:bg-slate-700/50">
+                            <td class="py-3 px-2 italic">倍にする</td>
+                            <td class="py-3 px-2 text-2xl text-yellow-400 font-bold">*</td>
+                            <td class="py-3 px-2 font-mono text-yellow-200">=A2*B2</td>
+                        </tr>
+                        <tr class="hover:bg-slate-700/50">
+                            <td class="py-3 px-2 italic">単価を出す</td>
+                            <td class="py-3 px-2 text-2xl text-blue-400 font-bold">/</td>
+                            <td class="py-3 px-2 font-mono text-blue-200">=A2/B2</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-6 p-4 bg-slate-700 rounded-lg text-xs md:text-sm text-slate-300">
+                <p><strong>💡 ヒント:</strong> 記号はキーボードの右側（テンキーがある場合はそこ、ない場合は「ほ」や「け」のキー）にあります。半角で入力するのを忘れずに！</p>
+            </div>
+        </section>
+
+        <!-- Footer Info -->
+        <footer class="mt-12 text-center text-slate-500 text-sm">
+            <p>© 2026 スプレッドシート初心者勉強会資料</p>
+            <p class="mt-2 italic">「クリックして選ぶ」のが上達への第一歩です！</p>
+        </footer>
+    </div>
+
+    <script>
+        const refCard = document.getElementById('ref-card');
+        const refA1 = document.getElementById('ref-a1');
+        const directA1 = document.getElementById('direct-a1');
+        const refResult = document.getElementById('ref-result');
+        
+        let isUpdated = false;
+
+        refCard.addEventListener('click', () => {
+            isUpdated = !isUpdated;
+            
+            const newValue = isUpdated ? 500 : 100;
+            const b1Value = 200;
+            
+            // Update UI with animation
+            refA1.textContent = newValue;
+            directA1.textContent = newValue; // Direct input side ALSO changes its data source
+            
+            refA1.classList.remove('value-change');
+            directA1.classList.remove('value-change');
+            void refA1.offsetWidth; // Trigger reflow
+            refA1.classList.add('value-change');
+            directA1.classList.add('value-change');
+            
+            // Logic: Cell reference updates, Direct input does NOT
+            refResult.textContent = newValue + b1Value;
+            
+            // Highlight result change
+            refResult.classList.remove('value-change');
+            void refResult.offsetWidth;
+            refResult.classList.add('value-change');
+        });
+    </script>
+</body>
+</html>
